@@ -56,16 +56,10 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/brand' | '/cases' | '/work/$slug'
+  fullPaths: '/' | '/brand' | '/cases' | '/work/$slug'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/brand' | '/cases' | '/work/$slug'
-  id:
-    | '__root__'
-    | '/'
-    | '/brand'
-    | '/cases'
-    | '/work/$slug'
+  id: '__root__' | '/' | '/brand' | '/cases' | '/work/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {

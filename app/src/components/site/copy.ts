@@ -572,4 +572,3 @@ export const contactLinks = {
   email: "mailto:sashak-70@mail.ru",
   emailLabel: "sashak-70@mail.ru",
 };
-import { sitePath } from "../../lib/site-path";
