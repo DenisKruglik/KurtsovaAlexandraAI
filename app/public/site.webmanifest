@@ -1,0 +1,19 @@
+{
+  "name": "Alexandra Kurtsova, AI creator",
+  "short_name": "A. Kurtsova",
+  "description": "Editorial campaign stills, product sets and content systems for creative industries and B2B teams.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f0eb",
+  "theme_color": "#f1f0eb",
+  "icons": [
+    { "src": "/assets/head/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/head/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/assets/head/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
