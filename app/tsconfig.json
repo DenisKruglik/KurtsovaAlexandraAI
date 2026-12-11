@@ -1,5 +1,17 @@
 {
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "eslint.config.js"],
+  "include": [
+    "src/routes/**/*.tsx",
+    "src/components/site/**/*.ts",
+    "src/components/site/**/*.tsx",
+    "src/lib/site-path.ts",
+    "src/lib/higgsfield-error-reporting.ts",
+    "src/router.tsx",
+    "src/start.ts",
+    "src/routeTree.gen.ts",
+    "src/svg.d.ts",
+    "vite.config.ts",
+    "eslint.config.js"
+  ],
   "exclude": ["src/components/ui/chart.tsx", "src/components/ui/input-otp.tsx"],
   "compilerOptions": {
     "target": "ES2022",

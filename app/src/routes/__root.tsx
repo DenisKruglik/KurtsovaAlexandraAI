@@ -8,8 +8,6 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { button } from "@higgsfield/quanta/button";
-import { NotFound } from "@higgsfield/quanta/not-found";
 
 import appCss from "../styles.css?url";
 import { LangProvider } from "../components/site/lang";
@@ -104,17 +102,13 @@ function buildHead(meta: AppMeta) {
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-q-background-primary px-4">
-      <NotFound
-        className="mx-auto max-w-md"
-        icon={<span className="text-q-title-md-semi-bold text-q-text-primary">404</span>}
-        title="Page not found"
-        subtitle="The page you're looking for doesn't exist or has been moved."
-      >
-        <Link to="/" className={button({ variant: "primary", size: "md" }, "mt-3")}>
-          Go home
-        </Link>
-      </NotFound>
+    <div className="ak-state-page">
+      <div className="ak-state-content">
+        <span className="ak-state-code">404</span>
+        <h1>Page not found</h1>
+        <p>The page you're looking for doesn't exist or has been moved.</p>
+        <Link to="/" className="ak-state-button">Go home</Link>
+      </div>
     </div>
   );
 }
@@ -127,23 +121,22 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-q-background-primary px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-q-title-lg-semi-bold text-q-text-primary">This page didn't load</h1>
-        <p className="mt-2 text-q-body-sm-regular text-q-text-secondary">
+    <div className="ak-state-page">
+      <div className="ak-state-content">
+        <h1>This page didn't load</h1>
+        <p>
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <button
+        <div className="ak-state-actions">
+          <button className="ak-state-button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className={button({ variant: "primary", size: "md" })}
           >
             Try again
           </button>
-          <a href={sitePath("/")} className={button({ variant: "outline", size: "md" })}>
+          <a href={sitePath("/")} className="ak-state-button ak-state-button-secondary">
             Go home
           </a>
         </div>
@@ -164,13 +157,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="default-dark" style={{ colorScheme: "dark" }}>
-      {/* Marketplace apps are permanently dark: data-theme is pinned on <html>
-          above. Do not add quanta's bootstrapScript/ThemeController, a theme
-          toggle, or a light mode. */}
+      {/* Keep the portfolio's editorial theme in place across every route. */}
       <head>
         <HeadContent />
       </head>
-      <body className="bg-q-background-primary text-q-text-primary">
+      <body>
         {children}
         <Scripts />
       </body>

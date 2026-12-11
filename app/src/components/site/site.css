@@ -28,6 +28,63 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.ak-state-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.ak-state-content {
+  width: min(100%, 440px);
+}
+
+.ak-state-content h1 {
+  margin: 0 0 12px;
+  font-family: var(--ak-serif);
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 400;
+}
+
+.ak-state-content p {
+  margin: 0 0 24px;
+  color: var(--ak-ink-soft);
+}
+
+.ak-state-code {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ak-cobalt);
+  font-family: var(--ak-mono);
+}
+
+.ak-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ak-state-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid var(--ak-ink);
+  background: var(--ak-ink);
+  color: var(--ak-paper);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.ak-state-button-secondary {
+  background: transparent;
+  color: var(--ak-ink);
+}
+
 body.ak-locked {
   overflow: hidden;
 }
